@@ -1,0 +1,30 @@
+---
+import { site } from "../data/site.js";
+const current = Astro.url.pathname.replace(/\/+$/, "") || "/";
+---
+<header> <!-- header got mangled at the end cause I ran out of time to fix in the theme picker -->
+  <div id="meta-controls"> <!-- ay ay ay issa div o algo -->
+    <a href="#main">Skip to content</a>
+    <noscript><p class="error-txt">Enable JS for the theme picker to work</p></noscript>
+    <fieldset class="theme-control" aria-label="Theme picker">
+      <label for="light-sel">Light</label>
+        <input type="radio" name="theme" value="light" id="light-sel" />
+      <label for="dark-sel">Dark</label>
+        <input type="radio" name="theme" value="dark" id="dark-sel" />
+      <label for="auto-sel">Auto</label>
+        <input type="radio" name="theme" value="auto" id="auto-sel" />
+    </fieldset>
+  </div>
+  <h1>Josh Robles</h1>
+  <nav aria-label="Navigation">
+    <ul>
+      {site.nav.map(({ label, href }) => {
+        const target = href.replace(/\/+$/, "") || "/";
+        const isCurrent = current === target;
+        return (
+          <li><a href={href} aria-current={isCurrent ? "page" : undefined}>{label}</a></li>
+        );
+      })}
+    </ul>
+  </nav>
+</header>

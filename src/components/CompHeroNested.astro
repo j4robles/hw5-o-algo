@@ -1,0 +1,15 @@
+---
+const { img, text } = Astro.props;
+const avif = `../../assets/images/${img}.avif`;
+const webp = `../../assets/images/${img}.webp`;
+const jpg = `../../assets/images/${img}.jpg`;
+---
+<header id="hero">
+    <picture>
+    <source srcset={avif} type="image/avif" />
+    <source srcset={webp} type="image/webp"/>
+
+    <img src={jpg} alt="A photograph of me in real life" />
+    </picture>
+    <h2>{text}</h2>
+</header>

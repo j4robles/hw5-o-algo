@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="About Me" description="Who I am and what I do">
+	<h2>Contact</h2>
+  <form>
+		<fieldset>
+			<legend><h3>By Form (Preferred)</h3></legend>
+				<label for="email">Your Email</label>
+				<input type="email" name="email" id="email" placeholder="email@example.com" required minlength="1" />
+				<label for="message">Your Message</label>
+				<textarea 
+					name="message"
+					id="message" 
+					rows="8" 
+					placeholder="Your message here."
+					required
+					minlength="1"
+					maxlength="2000">
+				</textarea>
+				<input type="submit" value="Get In Touch" />
+		</fieldset>
+  </form>
+	<h3>By Email</h3>
+	<address>Not putting my email on here to get spammed</address>
+</BaseLayout>

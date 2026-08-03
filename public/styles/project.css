@@ -1,0 +1,19 @@
+main {
+    justify-items: center;
+
+    > article {
+        p {
+            justify-self: center;
+            align-self: center;
+            max-width: var(--measure-xl);
+        }
+
+        a {
+            font-size: var(--text-l);
+            border: var(--border);
+            padding: var(--space-1);
+            background-color: var(--banner);
+            color: var(--banner-ink);
+        }
+    }
+}

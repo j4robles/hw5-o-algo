@@ -1,0 +1,20 @@
+---
+import CompBaseHead from "../components/CompBaseHead.astro";
+import CompHeader from "../components/CompHeader.astro";
+import CompFooter from "../components/CompFooter.astro";
+const { title, description } = Astro.props;
+---
+<!DOCTYPE html class="no-js">
+<html lang="en-us">
+  <head>
+    <CompBaseHead title={title} description={description} />
+    <slot name="x-head"/>
+  </head>
+  <body>
+    <CompHeader />
+    <main>
+      <slot />
+    </main>
+    <CompFooter />
+  </body>
+</html>

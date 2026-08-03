@@ -1,0 +1,33 @@
+---
+import { site } from "../data/site.js";
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.title}` : site.title;
+
+const path = Astro.url.pathname.replace(/^\/+|\/+$/g, "");
+const name = path === "" ? "index" : path;
+
+const styles = import.meta.glob("../page-assets/styles/**/*.css", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+const scripts = import.meta.glob("../page-assets/scripts/**/*.js", {
+  query: "?url",
+  import: "default",
+  eager: true,
+});
+
+const cssUrl = styles[`../page-assets/styles/${name}.css`];
+const jsUrl = scripts[`../page-assets/scripts/${name}.js`];
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+{description && <meta name="description" content={description} />}
+<meta name="author" content={site.author} />
+<link rel="stylesheet" href="/styles/tokens.css" />
+<link rel="stylesheet" href="/styles/global.css" />
+<link rel="stylesheet" href="/styles/site.css" />
+{cssUrl && <link rel="stylesheet" href={cssUrl} />}
+<script src="/scripts/components.js" defer></script>
+<script src="/scripts/main.js" defer></script>

@@ -1,0 +1,11 @@
+---
+import { site } from "../data/site.js";
+---
+<footer>
+  {site.social.map(({ label, href }) => (
+    <a href={href}>{label}</a>
+  ))}
+  <small>
+    © {site.author} <time datetime={String(site.year)}>{site.year}</time>
+  </small>
+</footer>

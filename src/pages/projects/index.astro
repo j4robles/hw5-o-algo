@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const projects = await getCollection("projects");
+
+const toThumbnailUrl = (img) => `../../assets/images/${img}.jpg`;
+---
+<BaseLayout title="My Projects" description="Home page for my projects">
+    <link slot="x-head" rel="stylesheet" href="../styles/index-p.css" />
+    <h2>My Projects</h2>
+    <ul>
+        {projects.map((p) => (
+            <li>
+                <a href={`/projects/${p.id}/`}>
+                    <img src={toThumbnailUrl(p.data.img)} alt={p.data.title} />
+                    <h3>{p.data.title}</h3>
+                </a>
+                <p>{p.data.description}</p>
+            </li>
+        ))}
+    </ul>
+</BaseLayout>

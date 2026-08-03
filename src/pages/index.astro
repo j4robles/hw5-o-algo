@@ -1,11 +1,48 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CompHero from "../components/CompHero.astro";
 ---
+<BaseLayout title="About Me" description="Who I am and what I do">
+  <article>
+    <CompHero img="../assets/images/realhistory" text="About Me" />
+    <p>Hello, I am a computer science student at UCSD with an interest in software
+      engineering, particular in the fields of web and game development. I <strong>love</strong> bideogames, 
+      which enabled my first explorations into programming through modding my favorite games and 
+      developing one of my own in Unity. Beyond gaming, I've expanded my interest into web development, 
+      initially as a way of promoting my game but now with the ambition to create quality websites that 
+      put the user first. 
+    </p>
+    <p>
+      I've had exposure to both backend and frontend development, with a preferred tech stack of C# using
+      ASP.NET Core and Vue.js with PostgreSQL. Much of my C# knowledge comes from experience
+      developing my game in Unity engine, but I've had further practice in unrelated personal
+      projects and in backend and API web development. C++ is another favored language of mine for
+      applications outside of web and game development. I concede that I'm not an expert in the technologies
+      I practice, so I'm always seeking to learn more to improve my work and create greater things.
+    </p>
+    <p>
+      Be sure to check out some of my (always expanding) works in Projects or Games for a better look into
+      what I can do or if you just want a game to play. I'm always eager to discuss personal projects of mine
+      with those interested; if that's you, don't hesistate to Contact me.
+    </p>
+  </article>
 
-<Layout>
-	<Welcome />
-</Layout>
+  <quran-verse> <!-- Grab an edition from here: https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions.json ("name" field) and set it as an edition= attribute to get verses in different translations or something -->
+    <noscript>
+      <h2>Fetch a Quran Verse For Yourself, Inshallah</h2>
+      <a href="https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-jalaladdinalmah.json"><span lang="ar">اللّٰهُ أَكْبَر</span></a> <!--VSCode had a stroke trying to parse the sacred language of Allah -->
+      <small>Enable JS to have verses delivered to you!</small>
+    </noscript>
+  </quran-verse>
+
+  <template id="quran-verse-template">
+    <h2>Fetch a Random Quran Verse, Inshallah</h2>
+    <p id="qv-idle">Enrich your day, brother.</p>
+    <label for="qv-load-bar" class="qv-loading">Fetching a verse...</label>
+    <progress id="qv-load-bar" class="qv-loading"></progress>
+    <p lang="ar" dir="rtl" id="qv-verse" class="qv-success"></p>
+    <cite class="qv-success"></cite>
+    <p id="qv-error" class="error-txt" role="alert"></p>
+    <button type="button"></button>
+  </template>
+</BaseLayout>

@@ -1,0 +1,45 @@
+main {
+    justify-items: center;
+
+    h2 {
+        font-size: var(--text-xxl);
+        @media (max-width: 440px){
+            font-size: var(--text-xl);
+        }
+    }
+
+    p {
+        justify-self: center;
+        align-self: center;
+        max-width: var(--measure-xl);
+    }
+
+    ul {
+        justify-self: center;
+        padding: var(--space-2) 0;
+    }
+
+    li {
+        display: flex;
+        flex-direction: column;
+        border: var(--border);
+        max-width: var(--measure);
+        width: 100%;
+
+        a {
+            display: flex;
+            flex-direction: row;
+
+            h3 {
+                font-size: var(--text-xl);
+            }
+        }
+
+        img {
+            max-width: 100px;
+            width: 100%;
+            height: auto;
+            margin: var(--space-2);
+        }
+    }
+}

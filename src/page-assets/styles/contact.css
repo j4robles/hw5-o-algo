@@ -1,0 +1,34 @@
+main{ 
+    justify-items: center;
+
+    h2 {
+        font-size: var(--text-xxl);
+    }
+
+    form {
+        max-width: var(--measure-l);
+        width: 100%;
+    }
+
+    fieldset {
+        display: flex;
+        flex-direction: column;
+        max-width: var(--measure-xl);
+        width: 100%;
+
+        legend > h3 {
+            display: inline;
+        }
+
+        input {
+            margin: 0 0 var(--space-1) 0;
+            &[type="email"] {
+                max-width: 40ch;
+            }
+            &[type="submit"] {
+                margin-top: var(--space-1);
+                max-width: 15ch;
+            }
+        }
+    }
+}
